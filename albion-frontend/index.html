@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albion Market Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="header">
+            <h1>Albion Analyzer</h1>
+            <p>Encontre as melhores rotas de arbitragem instantaneamente.</p>
+        </header>
+
+        <section class="search-section">
+            <input type="text" id="searchInput" placeholder="Digite o ID do item (ex: T4_BAG, T5_MAIN_SWORD)...">
+            <button id="searchBtn">Analisar</button>
+        </section>
+
+        <section class="quick-links">
+            <h3>Itens Populares</h3>
+            <div class="item-grid">
+                <div class="item-card" data-item="T4_BAG">🎒 Bolsa T4</div>
+                <div class="item-card" data-item="T5_BAG">🎒 Bolsa T5</div>
+                <div class="item-card" data-item="T4_CAPE">🧥 Capa T4</div>
+                <div class="item-card" data-item="T4_MAIN_SWORD">⚔️ Espada T4</div>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-card hidden">
+            <h2 id="result-title">Item: ---</h2>
+            <div class="trade-route">
+                <div class="trade-box buy">
+                    <span>Comprar em</span>
+                    <strong id="buy-city">---</strong>
+                    <span class="price" id="buy-price">0 🪙</span>
+                </div>
+                <div class="trade-arrow">➔</div>
+                <div class="trade-box sell">
+                    <span>Vender em</span>
+                    <strong id="sell-city">---</strong>
+                    <span class="price" id="sell-price">0 🪙</span>
+                </div>
+            </div>
+            <div class="profit-box">
+                <span>Lucro Bruto Estimado:</span>
+                <strong id="profit-value" class="profit-positive">+ 0 🪙</strong>
+            </div>
+        </section>
+        
+        <div id="loading" class="hidden">Analisando o mercado...</div>
+        <div id="error-msg" class="hidden error"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+:root {
+    --bg-color: #0f172a; /* Azul muito escuro */
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6; /* Azul vibrante */
+    --accent-hover: #2563eb;
+    --profit: #22c55e; /* Verde lucro */
+    --danger: #ef4444; /* Vermelho prejuízo/erro */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+}
+
+.header { text-align: center; margin-bottom: 30px; }
+.header h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; }
+.header p { color: var(--text-muted); margin-top: 5px; }
+
+/* Barra de Pesquisa */
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.search-section input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+}
+
+.search-section input:focus { border-color: var(--accent); }
+
+.search-section button {
+    padding: 0 25px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--accent);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-section button:hover { background-color: var(--accent-hover); }
+
+/* Grid de Itens Clicáveis */
+.quick-links { margin-bottom: 40px; }
+.quick-links h3 { font-size: 1.1rem; margin-bottom: 15px; color: var(--text-muted); }
+
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.item-card {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #334155;
+    transition: all 0.2s;
+}
+
+.item-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+/* Card de Resultado */
+.result-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid #334155;
+}
+
+.result-card h2 { margin-bottom: 25px; text-align: center; color: var(--accent); }
+
+.trade-route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.trade-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40%;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: rgba(0,0,0,0.2);
+}
+
+.trade-box span { font-size: 0.9rem; color: var(--text-muted); }
+.trade-box strong { font-size: 1.5rem; margin: 5px 0; }
+.trade-box.buy strong { color: var(--text-main); }
+.trade-box.sell strong { color: var(--text-main); }
+.price { font-weight: 600; color: #cbd5e1; }
+
+.trade-arrow { font-size: 2rem; color: var(--text-muted); }
+
+.profit-box {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    font-size: 1.2rem;
+}
+
+.profit-positive { color: var(--profit); font-size: 1.8rem; display: block; margin-top: 5px;}
+
+/* Utilitários */
+.hidden { display: none !important; }
+#loading { text-align: center; color: var(--accent); margin-top: 20px; font-weight: 600; }
+.error { text-align: center; color: var(--danger); margin-top: 20px; padding: 15px; background: rgba(239, 68, 68, 0.1); border-radius: 8px; }
